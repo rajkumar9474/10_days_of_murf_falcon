@@ -1,0 +1,27 @@
+[
+  {
+    "id": "61923d2b-b3b2-4976-887c-ae226b8b09ae",
+    "items": [
+      {
+        "product_id": "hoodie-002",
+        "product_name": "Gray Zip-Up Hoodie",
+        "quantity": 1,
+        "unit_price": 2099,
+        "currency": "INR",
+        "subtotal": 2099,
+        "size": "L"
+      },
+      {
+        "product_id": "mug-001",
+        "product_name": "Stoneware Coffee Mug",
+        "quantity": 1,
+        "unit_price": 800,
+        "currency": "INR",
+        "subtotal": 800
+      }
+    ],
+    "total": 2899,
+    "currency": "INR",
+    "created_at": "2025-11-30T12:33:04.219448"
+  }
+]

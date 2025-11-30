@@ -1,47 +1,38 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
+import { ShoppingBag, Sparkles, Mic, Package } from 'lucide-react';
 import { Button } from '@/components/livekit/button';
 
-function WelcomeImage() {
+// Floating particle component
+function FloatingParticle({ delay, duration, x, y }: { delay: number; duration: number; x: string; y: string }) {
   return (
-    <div className="relative">
-      {/* Animated gradient background circle */}
-      <div className="absolute -inset-12 bg-gradient-to-br from-orange-400/20 via-red-400/20 to-yellow-400/20 rounded-full blur-3xl animate-pulse" />
-      
-      {/* Physics Wallah Logo-inspired icon */}
-      <svg
-        width="120"
-        height="120"
-        viewBox="0 0 120 120"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="relative mb-6"
-      >
-        {/* Graduation cap */}
-        <g className="animate-bounce-gentle">
-          {/* Cap top */}
-          <path
-            d="M60 25 L20 40 L60 55 L100 40 Z"
-            fill="#FF6B35"
-            className="drop-shadow-lg"
-          />
-          {/* Cap board */}
-          <rect x="15" y="40" width="90" height="4" rx="2" fill="#FF6B35" opacity="0.8" />
-          {/* Cap tassel */}
-          <circle cx="102" cy="35" r="3" fill="#FFD700" className="animate-swing" />
-          <line x1="102" y1="38" x2="102" y2="48" stroke="#FFD700" strokeWidth="2" strokeLinecap="round" />
-        </g>
-        
-        {/* Book stack */}
-        <g className="animate-book-stack">
-          <rect x="35" y="60" width="50" height="8" rx="2" fill="#4F46E5" opacity="0.9" />
-          <rect x="30" y="68" width="60" height="8" rx="2" fill="#7C3AED" opacity="0.9" />
-          <rect x="25" y="76" width="70" height="8" rx="2" fill="#EC4899" opacity="0.9" />
-        </g>
-        
-        {/* Sparkle effects */}
-        <circle cx="25" cy="30" r="2" fill="#FFD700" className="animate-twinkle" />
-        <circle cx="95" cy="65" r="2" fill="#FFD700" className="animate-twinkle" style={{animationDelay: '0.3s'}} />
-        <circle cx="40" cy="85" r="2" fill="#FFD700" className="animate-twinkle" style={{animationDelay: '0.6s'}} />
-      </svg>
+    <div
+      className="absolute w-1 h-1 bg-purple-400/40 rounded-full"
+      style={{
+        left: x,
+        top: y,
+        animation: `float-particle ${duration}s ease-in-out ${delay}s infinite`,
+        boxShadow: '0 0 10px rgba(168, 85, 247, 0.5)'
+      }}
+    />
+  );
+}
+
+// Floating product icons
+function FloatingProductIcon({ icon, delay, duration, x, y }: { icon: string; delay: number; duration: number; x: string; y: string }) {
+  return (
+    <div
+      className="absolute text-4xl opacity-20"
+      style={{
+        left: x,
+        top: y,
+        animation: `float-product ${duration}s ease-in-out ${delay}s infinite`,
+        filter: 'blur(1px)'
+      }}
+    >
+      {icon}
     </div>
   );
 }
@@ -56,117 +47,429 @@ export const WelcomeView = ({
   onStartCall,
   ref,
 }: React.ComponentProps<'div'> & WelcomeViewProps) => {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
-    <div ref={ref} className="min-h-screen relative overflow-hidden">
-      {/* Physics Wallah brand colors gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-orange-50/80 via-white to-purple-50/80 dark:from-orange-950/20 dark:via-gray-900 dark:to-purple-950/20" />
-      
-      {/* Floating animated orbs - Physics Wallah colors */}
-      <div className="absolute top-20 left-10 w-96 h-96 bg-orange-400/15 dark:bg-orange-500/10 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-purple-400/15 dark:bg-purple-500/10 rounded-full blur-3xl animate-float-delayed" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-red-400/10 dark:bg-red-500/8 rounded-full blur-3xl animate-pulse" />
-      
-      <section className="relative bg-transparent flex flex-col items-center justify-center text-center min-h-screen px-4 py-12">
-        <div className="max-w-3xl mx-auto space-y-8">
-          <WelcomeImage />
+    <div ref={ref} className="relative min-h-screen overflow-hidden bg-background">
+      {/* Animated background layers with enhanced glow */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Animated radial gradients with glow */}
+        <div
+          className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full blur-3xl opacity-30"
+          style={{
+            background: 'radial-gradient(circle, rgba(147, 51, 234, 0.4) 0%, rgba(147, 51, 234, 0.1) 50%, transparent 100%)',
+            animation: 'pulse-glow 4s ease-in-out infinite'
+          }}
+        />
+        <div
+          className="absolute bottom-0 right-1/4 w-[600px] h-[600px] rounded-full blur-3xl opacity-30"
+          style={{
+            background: 'radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, rgba(236, 72, 153, 0.1) 50%, transparent 100%)',
+            animation: 'pulse-glow 5s ease-in-out infinite 1s'
+          }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-20"
+          style={{
+            background: 'radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%)',
+            animation: 'rotate-glow 20s linear infinite'
+          }}
+        />
 
-          <div className="space-y-4">
-            {/* Main heading with Physics Wallah tagline */}
-            <div className="space-y-2">
-              <h1 className="text-5xl md:text-7xl font-black bg-gradient-to-r from-orange-600 via-red-600 to-purple-600 dark:from-orange-400 dark:via-red-400 dark:to-purple-400 bg-clip-text text-transparent tracking-tight">
-                Physics Wallah
-              </h1>
-              <div className="flex items-center justify-center gap-2 text-lg md:text-xl font-bold text-orange-600 dark:text-orange-400">
-                <span className="inline-block w-8 h-1 bg-gradient-to-r from-orange-500 to-red-500 rounded-full"></span>
-                <p className="tracking-wide">Padhega India Tab Badhega India</p>
-                <span className="inline-block w-8 h-1 bg-gradient-to-r from-red-500 to-purple-500 rounded-full"></span>
+        {/* Floating particles with glow */}
+        {mounted && (
+          <>
+            <FloatingParticle delay={0} duration={8} x="10%" y="20%" />
+            <FloatingParticle delay={1} duration={10} x="85%" y="30%" />
+            <FloatingParticle delay={2} duration={9} x="25%" y="70%" />
+            <FloatingParticle delay={0.5} duration={11} x="75%" y="60%" />
+            <FloatingParticle delay={1.5} duration={7} x="50%" y="15%" />
+            <FloatingParticle delay={2.5} duration={9} x="90%" y="80%" />
+            <FloatingParticle delay={3} duration={10} x="15%" y="85%" />
+            <FloatingParticle delay={0.8} duration={8} x="60%" y="90%" />
+
+            {/* Floating Product Icons */}
+            <FloatingProductIcon icon="☕" delay={0} duration={15} x="15%" y="10%" />
+            <FloatingProductIcon icon="👕" delay={2} duration={18} x="80%" y="20%" />
+            <FloatingProductIcon icon="🧥" delay={4} duration={20} x="25%" y="80%" />
+            <FloatingProductIcon icon="☕" delay={6} duration={16} x="70%" y="70%" />
+            <FloatingProductIcon icon="👕" delay={8} duration={19} x="10%" y="50%" />
+            <FloatingProductIcon icon="🧥" delay={10} duration={17} x="85%" y="85%" />
+          </>
+        )}
+      </div>
+
+      {/* Main content */}
+      <section className="relative z-10 flex flex-col items-center justify-center text-center px-6 py-12 min-h-screen">
+        {/* Animated gradient border container */}
+        <div
+          className="absolute inset-0 m-auto max-w-5xl max-h-[90vh] rounded-3xl opacity-30 pointer-events-none"
+          style={{
+            background: 'linear-gradient(45deg, #9333ea, #ec4899, #9333ea, #ec4899)',
+            backgroundSize: '400% 400%',
+            animation: 'gradient-border 8s ease infinite',
+            padding: '2px',
+            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+            WebkitMaskComposite: 'xor',
+            maskComposite: 'exclude'
+          }}
+        />
+
+        <div className="relative max-w-4xl mx-auto">
+          {/* Animated Icon with enhanced glow */}
+          <motion.div
+            initial={{ scale: 0, rotate: -180 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+            className="mb-6"
+          >
+            <div className="relative mx-auto w-24 h-24">
+              {/* Multiple glow layers */}
+              <div
+                className="absolute inset-0 rounded-full blur-3xl opacity-60"
+                style={{
+                  background: 'radial-gradient(circle, rgba(147, 51, 234, 0.8) 0%, rgba(236, 72, 153, 0.8) 100%)',
+                  animation: 'pulse-glow 2s ease-in-out infinite'
+                }}
+              />
+              <div
+                className="absolute inset-0 rounded-full blur-2xl opacity-40"
+                style={{
+                  background: 'radial-gradient(circle, rgba(236, 72, 153, 0.9) 0%, rgba(147, 51, 234, 0.9) 100%)',
+                  animation: 'pulse-glow 2s ease-in-out infinite 0.5s'
+                }}
+              />
+              <div
+                className="relative bg-gradient-to-r from-purple-600 to-pink-600 p-6 rounded-full"
+                style={{
+                  boxShadow: '0 0 40px rgba(147, 51, 234, 0.6), 0 0 80px rgba(236, 72, 153, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.2)',
+                  animation: 'float 3s ease-in-out infinite'
+                }}
+              >
+                <ShoppingBag className="w-12 h-12 text-white" style={{ filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.5))' }} />
               </div>
             </div>
-            
-            <p className="text-foreground/90 max-w-2xl mx-auto pt-2 leading-8 font-medium text-xl md:text-2xl">
-              Talk to our AI counselor about your{' '}
-              <span className="text-orange-600 dark:text-orange-400 font-bold">JEE</span> or{' '}
-              <span className="text-purple-600 dark:text-purple-400 font-bold">NEET</span>{' '}
-              preparation journey
-            </p>
+          </motion.div>
 
-            <p className="text-muted-foreground max-w-xl mx-auto text-base md:text-lg leading-relaxed">
-              Get personalized guidance on courses, pricing, and exam preparation at India's most affordable coaching platform
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-6 pt-6">
-            <Button 
-              variant="primary" 
-              size="lg" 
-              onClick={onStartCall} 
-              className="w-80 font-bold text-xl py-7 bg-gradient-to-r from-orange-500 via-red-500 to-purple-600 hover:from-orange-600 hover:via-red-600 hover:to-purple-700 shadow-2xl shadow-orange-500/40 hover:shadow-orange-500/60 transition-all duration-300 hover:scale-105 rounded-2xl border-2 border-white/20"
+          {/* Title with glow effect */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-4xl md:text-6xl font-bold mb-3"
+            style={{
+              textShadow: '0 0 30px rgba(147, 51, 234, 0.5), 0 0 60px rgba(236, 72, 153, 0.3)'
+            }}
+          >
+            <span
+              className="bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent"
+              style={{
+                animation: 'shimmer-text 3s ease-in-out infinite'
+              }}
             >
-              <span className="flex items-center gap-3">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                {startButtonText}
-              </span>
-            </Button>
-            
-            {/* Feature highlights */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 w-full max-w-3xl">
-              <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-5 border border-orange-200/50 dark:border-orange-800/50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-                <div className="text-3xl mb-2">📚</div>
-                <h3 className="font-bold text-orange-600 dark:text-orange-400 mb-1">Lakshya & Arjuna</h3>
-                <p className="text-sm text-muted-foreground">Complete JEE/NEET programs</p>
+              Voice Shopping
+            </span>
+            <br />
+            <span
+              className="bg-gradient-to-r from-pink-500 via-purple-500 to-pink-600 bg-clip-text text-transparent"
+              style={{
+                animation: 'shimmer-text 3s ease-in-out infinite 0.5s'
+              }}
+            >
+              Assistant
+            </span>
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="text-base md:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto"
+          >
+            Shop hands-free with AI! Browse products, place orders, and track purchases using just your voice.
+          </motion.p>
+
+          {/* Features with glow and glassmorphism */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-3xl mb-6"
+            style={{ perspective: '1000px' }}
+          >
+            <div
+              className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-4 transition-all duration-300 hover:scale-105 cursor-pointer"
+              style={{
+                boxShadow: '0 0 0 rgba(147, 51, 234, 0)',
+                transition: 'all 0.3s ease',
+                transformStyle: 'preserve-3d'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 30px rgba(147, 51, 234, 0.5), 0 0 60px rgba(147, 51, 234, 0.2)';
+                e.currentTarget.style.borderColor = 'rgba(147, 51, 234, 0.5)';
+                e.currentTarget.style.transform = 'rotateY(5deg) rotateX(-5deg) scale(1.05)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 0 rgba(147, 51, 234, 0)';
+                e.currentTarget.style.borderColor = '';
+                e.currentTarget.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+              }}
+            >
+              <div className="bg-purple-100 dark:bg-purple-900/20 w-10 h-10 rounded-lg flex items-center justify-center mb-3 mx-auto">
+                <Mic className="w-5 h-5 text-purple-600" />
               </div>
-              
-              <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-5 border border-purple-200/50 dark:border-purple-800/50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-                <div className="text-3xl mb-2">₹</div>
-                <h3 className="font-bold text-purple-600 dark:text-purple-400 mb-1">₹3,999/year</h3>
-                <p className="text-sm text-muted-foreground">40x cheaper than Kota</p>
-              </div>
-              
-              <div className="bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-5 border border-red-200/50 dark:border-red-800/50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-                <div className="text-3xl mb-2">👨‍🏫</div>
-                <h3 className="font-bold text-red-600 dark:text-red-400 mb-1">Expert Faculty</h3>
-                <p className="text-sm text-muted-foreground">By Alakh Pandey Sir & team</p>
-              </div>
+              <h3 className="font-semibold text-sm mb-1">Voice Browse</h3>
+              <p className="text-xs text-muted-foreground">
+                Ask to see products by category, price, or color
+              </p>
             </div>
 
-            {/* Stats */}
-            <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold pt-4">
-              <div className="flex items-center gap-2 bg-white/50 dark:bg-gray-800/50 px-4 py-2 rounded-full backdrop-blur-sm">
-                <div className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-                <span className="text-foreground">7M+ Students</span>
+            <div
+              className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-4 transition-all duration-300 hover:scale-105 cursor-pointer"
+              style={{
+                boxShadow: '0 0 0 rgba(236, 72, 153, 0)',
+                transition: 'all 0.3s ease',
+                transformStyle: 'preserve-3d'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 30px rgba(236, 72, 153, 0.5), 0 0 60px rgba(236, 72, 153, 0.2)';
+                e.currentTarget.style.borderColor = 'rgba(236, 72, 153, 0.5)';
+                e.currentTarget.style.transform = 'rotateY(5deg) rotateX(-5deg) scale(1.05)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 0 rgba(236, 72, 153, 0)';
+                e.currentTarget.style.borderColor = '';
+                e.currentTarget.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+              }}
+            >
+              <div className="bg-pink-100 dark:bg-pink-900/20 w-10 h-10 rounded-lg flex items-center justify-center mb-3 mx-auto">
+                <ShoppingBag className="w-5 h-5 text-pink-600" />
               </div>
-              <div className="flex items-center gap-2 bg-white/50 dark:bg-gray-800/50 px-4 py-2 rounded-full backdrop-blur-sm">
-                <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" style={{animationDelay: '0.2s'}} />
-                <span className="text-foreground">IIT/AIIMS Success</span>
+              <h3 className="font-semibold text-sm mb-1">Easy Ordering</h3>
+              <p className="text-xs text-muted-foreground">
+                Place orders naturally by speaking to the assistant
+              </p>
+            </div>
+
+            <div
+              className="bg-card/40 backdrop-blur-md border border-border/50 rounded-lg p-4 transition-all duration-300 hover:scale-105 cursor-pointer"
+              style={{
+                boxShadow: '0 0 0 rgba(168, 85, 247, 0)',
+                transition: 'all 0.3s ease',
+                transformStyle: 'preserve-3d'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 30px rgba(168, 85, 247, 0.5), 0 0 60px rgba(168, 85, 247, 0.2)';
+                e.currentTarget.style.borderColor = 'rgba(168, 85, 247, 0.5)';
+                e.currentTarget.style.transform = 'rotateY(5deg) rotateX(-5deg) scale(1.05)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 0 rgba(168, 85, 247, 0)';
+                e.currentTarget.style.borderColor = '';
+                e.currentTarget.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+              }}
+            >
+              <div className="bg-purple-100 dark:bg-purple-900/20 w-10 h-10 rounded-lg flex items-center justify-center mb-3 mx-auto">
+                <Sparkles className="w-5 h-5 text-purple-600" />
               </div>
-              <div className="flex items-center gap-2 bg-white/50 dark:bg-gray-800/50 px-4 py-2 rounded-full backdrop-blur-sm">
-                <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" style={{animationDelay: '0.4s'}} />
-                <span className="text-foreground">Free YouTube Classes</span>
+              <h3 className="font-semibold text-sm mb-1">Smart Assistance</h3>
+              <p className="text-xs text-muted-foreground">
+                Get personalized recommendations and order tracking
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Example Queries with glassmorphism */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="bg-secondary/30 backdrop-blur-md rounded-lg p-4 max-w-2xl mx-auto mb-8 border border-border/30"
+          >
+            <p className="text-xs font-medium mb-3 text-muted-foreground flex items-center justify-center gap-2">
+              <Package className="w-3 h-3" />
+              Try saying:
+            </p>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <div className="bg-background rounded px-3 py-2 border border-border hover:border-purple-500 transition-colors">
+                "Show me all hoodies"
+              </div>
+              <div className="bg-background rounded px-3 py-2 border border-border hover:border-purple-500 transition-colors">
+                "I want a black t-shirt"
+              </div>
+              <div className="bg-background rounded px-3 py-2 border border-border hover:border-purple-500 transition-colors">
+                "Mugs under 1000 rupees?"
+              </div>
+              <div className="bg-background rounded px-3 py-2 border border-border hover:border-purple-500 transition-colors">
+                "What did I buy?"
               </div>
             </div>
-          </div>
+          </motion.div>
+
+          {/* Call to action */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+            className="flex flex-col items-center gap-3"
+          >
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={onStartCall}
+              className="w-72 font-bold text-lg py-6 rounded-xl relative overflow-hidden group"
+              style={{
+                background: 'linear-gradient(135deg, #9333ea 0%, #ec4899 50%, #9333ea 100%)',
+                backgroundSize: '200% 100%',
+                animation: 'shimmer 3s ease-in-out infinite',
+                boxShadow: '0 0 40px rgba(147, 51, 234, 0.6), 0 0 80px rgba(236, 72, 153, 0.4), 0 10px 30px rgba(0, 0, 0, 0.3)',
+                border: '2px solid rgba(236, 72, 153, 0.5)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 60px rgba(147, 51, 234, 0.8), 0 0 120px rgba(236, 72, 153, 0.6), 0 10px 40px rgba(0, 0, 0, 0.4)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = '0 0 40px rgba(147, 51, 234, 0.6), 0 0 80px rgba(236, 72, 153, 0.4), 0 10px 30px rgba(0, 0, 0, 0.3)';
+              }}
+            >
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                <ShoppingBag className="w-5 h-5" />
+                <span style={{ letterSpacing: '0.05em' }}>
+                  START SHOPPING
+                </span>
+                <Sparkles className="w-5 h-5" />
+              </span>
+              {/* Shine effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+            </Button>
+
+            {/* Feature badges */}
+            <div className="flex gap-4 mt-2">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-950/30 border border-purple-500/30">
+                <span className="text-base">🎙️</span>
+                <span className="text-purple-200 text-xs font-medium">Voice-Powered</span>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-pink-950/30 border border-pink-500/30">
+                <span className="text-base">🛍️</span>
+                <span className="text-pink-200 text-xs font-medium">AI Shopping</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      <div className="fixed bottom-8 left-0 flex w-full items-center justify-center px-4 z-10">
-        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg rounded-2xl px-8 py-4 border border-orange-200/50 dark:border-orange-800/50 shadow-2xl">
-          <p className="text-muted-foreground max-w-prose text-sm leading-6 font-medium text-center">
-            Powered by <span className="text-orange-600 dark:text-orange-400 font-bold">Murf Falcon TTS</span> • 
-            The fastest voice AI for education •{' '}
+      {/* Footer */}
+      <div className="fixed bottom-8 left-0 right-0 flex justify-center z-20">
+        <div className="px-6 py-3 rounded-full bg-black/40 backdrop-blur-md border border-purple-500/20">
+          <p className="text-purple-200/60 text-xs md:text-sm">
+            Powered by <span className="text-purple-300 font-semibold">LiveKit Agents</span> & <span className="text-pink-300 font-semibold">Murf Falcon TTS</span> •{' '}
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://www.pw.live"
-              className="text-purple-600 dark:text-purple-400 font-semibold underline hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
+              href="https://docs.livekit.io/agents/start/voice-ai/"
+              className="text-purple-400 hover:text-purple-300 transition-colors underline"
             >
-              Visit Physics Wallah
+              Learn more
             </a>
           </p>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
+        }
+
+        @keyframes float-product {
+          0%, 100% {
+            transform: translate(0, 0) rotate(0deg);
+            opacity: 0.15;
+          }
+          25% {
+            opacity: 0.25;
+          }
+          50% {
+            transform: translate(30px, -50px) rotate(10deg);
+            opacity: 0.2;
+          }
+          75% {
+            opacity: 0.15;
+          }
+        }
+
+        @keyframes float-particle {
+          0%, 100% {
+            transform: translate(0, 0);
+            opacity: 0;
+          }
+          10%, 90% {
+            opacity: 1;
+          }
+          50% {
+            transform: translate(var(--tx, 20px), var(--ty, -100px));
+          }
+        }
+
+        @keyframes shimmer {
+          0% {
+            background-position: 200% 0;
+          }
+          100% {
+            background-position: -200% 0;
+          }
+        }
+
+        @keyframes pulse-glow {
+          0%, 100% {
+            opacity: 0.3;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.6;
+            transform: scale(1.1);
+          }
+        }
+
+        @keyframes rotate-glow {
+          0% {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          100% {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
+        }
+
+        @keyframes shimmer-text {
+          0%, 100% {
+            filter: brightness(1) drop-shadow(0 0 20px rgba(147, 51, 234, 0.5));
+          }
+          50% {
+            filter: brightness(1.2) drop-shadow(0 0 30px rgba(236, 72, 153, 0.8));
+          }
+        }
+
+        @keyframes gradient-border {
+          0% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+      `}</style>
     </div>
   );
 };
-
